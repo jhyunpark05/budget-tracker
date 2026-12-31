@@ -2,6 +2,8 @@
 
 A budget tracker that runs in your browser. Log what you spend, save and earn, then see where the money went by day, week, month or year.
 
+**About this project:** a personal side project I built for fun. It's free and isn't monetized.
+
 **[Try it with sample data](https://jhyunpark05.github.io/budget-tracker/?demo)**. No sign-up, and nothing you do in the demo is saved.
 
 ![Overview for one month: income, spending, bills and a chart of spending by category](docs/overview.png)
