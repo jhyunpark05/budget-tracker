@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Budget tracker</title>
+    <meta
+      name="description"
+      content="A private budget tracker that runs in your browser. Log expenses, savings and income, then see where the money went."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="w">
+      <div class="row sp">
+        <h1>Budget tracker</h1>
+        <div class="row yr" style="gap: 0">
+          <button id="yp" aria-label="Previous year">‹</button><b id="yl"></b><button id="yn" aria-label="Next year">›</button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Sections">
+        <button data-tab="over">Overview</button><button data-tab="tx">Transactions</button
+        ><button data-tab="mom">Month vs month</button><button data-tab="bud">Budget</button
+        ><button data-tab="ins">Insights</button><button data-tab="net">Net worth</button>
+      </nav>
+      <div class="pills" id="pills" role="group" aria-label="Month"></div>
+    </header>
+    <main class="w">
+      <p id="msg" role="status">Loading your entries…</p>
+      <div id="view"></div>
+      <footer>
+        <div class="row" id="foot-own">
+          <a class="link" href="?demo">See it with sample data</a><button class="link" id="backup">Download a backup</button
+          ><button class="link" id="restore">Restore a backup</button
+          ><input type="file" id="restore-file" accept=".json,application/json" hidden />
+        </div>
+        <div class="row" id="foot-demo" hidden><a class="link" href="./">Start your own budget</a></div>
+      </footer>
+    </main>
+    <button id="add" class="pri">Add entry</button>
+    <div id="toast" class="row" role="status" hidden><span></span><button></button></div>
+    <dialog id="dlg" aria-labelledby="dt">
+      <form id="form" novalidate>
+        <div class="row sp">
+          <h2 id="dt">Add entry</h2>
+          <button type="button" class="x" data-close aria-label="Close">×</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Type">
+          <label><input type="radio" name="type" value="spend" id="t-spend" />Expense</label
+          ><label><input type="radio" name="type" value="save" id="t-save" />Savings</label
+          ><label><input type="radio" name="type" value="income" id="t-income" />Income</label>
+        </div>
+        <div class="money">
+          <span aria-hidden="true">$</span
+          ><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount in dollars" />
+        </div>
+        <div class="chips" id="chips" role="radiogroup" aria-label="Category"></div>
+        <div class="nw" id="cadd" hidden>
+          <input
+            class="in"
+            id="cnew"
+            maxlength="40"
+            autocomplete="off"
+            placeholder="New category"
+            aria-label="New category"
+          /><button type="button" class="sec" id="cgo">Add</button>
+        </div>
+        <button type="button" class="link" id="ced">Add or remove categories</button>
+        <div class="f">
+          <label>Date<input class="in" id="date" type="date" /></label
+          ><label>Note (optional)<input class="in" id="noteIn" maxlength="140" autocomplete="off" /></label>
+        </div>
+        <label class="chk" id="backw"><input type="checkbox" id="back" /><span id="backt"></span></label>
+        <p id="err" class="err" role="alert"></p>
+        <div class="acts">
+          <button class="pri" id="save">Save</button><button type="button" class="sec" id="more">Save and add another</button
+          ><button type="button" class="sec" id="again">Copy to today</button
+          ><button type="button" class="sec" id="del">Delete</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="wd" aria-labelledby="wt">
+      <form id="wform" novalidate>
+        <div class="row sp">
+          <h2 id="wt">Account</h2>
+          <button type="button" class="x" data-close aria-label="Close">×</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Own or owe" style="margin-top: 8px">
+          <label><input type="radio" name="side" value="1" id="w-s1" />I own this</label
+          ><label><input type="radio" name="side" value="0" id="w-s0" />I owe this</label>
+        </div>
+        <div class="f">
+          <label>Type<select class="in" id="w-k"></select></label
+          ><label>Name<input class="in" id="w-n" maxlength="40" autocomplete="off" /></label
+          ><label
+            ><span id="w-al">Balance</span
+            ><input class="in" id="w-a" inputmode="decimal" autocomplete="off" placeholder="0.00" /></label
+          ><label>As of<input class="in" id="w-d" type="date" /></label
+          ><label class="wide">Update it from<select class="in" id="w-l"></select></label
+          ><label class="wide" id="w-rw"
+            >Interest rate, percent a year (optional)<input class="in" id="w-r" inputmode="decimal" placeholder="6.5"
+          /></label>
+        </div>
+        <p id="w-h" class="mute"></p>
+        <p id="w-e" class="err" role="alert"></p>
+        <div class="acts"><button class="pri">Save</button><button type="button" class="sec" id="w-x">Remove</button></div>
+      </form>
+    </dialog>
+    <dialog id="bd" aria-labelledby="bh">
+      <form id="bform" novalidate>
+        <div class="row sp">
+          <h2 id="bh">Bill</h2>
+          <button type="button" class="x" data-close aria-label="Close">×</button>
+        </div>
+        <div class="f">
+          <label class="wide">Name<input class="in" id="b-n" maxlength="40" autocomplete="off" /></label
+          ><label class="wide">Category<select class="in" id="b-c"></select></label
+          ><label
+            >Usual amount (optional)<input
+              class="in"
+              id="b-a"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="120.00" /></label
+          ><label
+            >Due day (optional)<input class="in" id="b-d" inputmode="numeric" autocomplete="off" placeholder="1 to 31"
+          /></label>
+        </div>
+        <p class="mute">
+          This gets checked off when you add an expense in its category. If two bills share a category, put the bill’s name in the
+          note so the right one is checked.
+        </p>
+        <p id="b-e" class="err" role="alert"></p>
+        <div class="acts"><button class="pri">Save</button><button type="button" class="sec" id="b-x">Remove</button></div>
+      </form>
+    </dialog>
+    <dialog id="sd" aria-labelledby="sh">
+      <form id="sform" novalidate>
+        <div class="row sp">
+          <h2 id="sh">Subscription</h2>
+          <button type="button" class="x" data-close aria-label="Close">×</button>
+        </div>
+        <div class="f">
+          <label class="wide">Name<input class="in" id="s-n" maxlength="40" autocomplete="off" /></label
+          ><label>Cost per month<input class="in" id="s-a" inputmode="decimal" placeholder="15.99" /></label
+          ><label
+            >Status<select class="in" id="s-s">
+              <option value="keep">Keeping</option>
+              <option value="could">Could cancel</option>
+              <option value="gone">Cancelled</option>
+            </select></label
+          >
+        </div>
+        <p id="s-e" class="err" role="alert"></p>
+        <div class="acts"><button class="pri">Save</button><button type="button" class="sec" id="s-x">Remove</button></div>
+      </form>
+    </dialog>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
