@@ -25,13 +25,37 @@ I wanted one place to track daily expenses, monthly spending and how much goes t
   <img src="docs/phone.png" width="27%" alt="The overview on a phone in dark mode">
 </p>
 
-## Decisions worth explaining
+## Product notes
 
-- **Entries stay on your device.** They are kept in the browser's local storage, with no account, server or analytics. The cost is that they don't sync between devices, and clearing browser data erases them, so there is a backup button.
-- **Bills are matched, not ticked by hand.** An expense pays a bill if its note names the bill, then if the amount matches, then if it's the only bill in that category.
-- **Saving isn't spending.** Money moved to savings changes account balances but not net worth.
-- **Money is stored in whole cents,** which avoids rounding errors like 0.1 + 0.2.
-- **Delete comes with undo** rather than an "are you sure?" box.
+**Who it's for:** One person or household who wants to see where money goes without linking a bank account.
+
+**Goals:** log an expense quickly, answer "where did it go?" for any period, and keep working year after year.
+
+**Not goals:** bank syncing, shared accounts, tax reports or financial advice.
+
+### Key decisions
+
+| Decision | Why | What it costs |
+|---|---|---|
+| Entries stay on your device | No account, server or analytics to trust | No syncing, and clearing browser data erases them, so there's a backup button |
+| You type entries yourself | No bank login to hand over, and you notice each purchase | More effort than an automatic feed |
+| Bills tick themselves off | An expense pays a bill if its note names it, then if the amount matches, then if it's the only bill in that category | An unusual payment can be missed |
+| Saving isn't spending | Money moved to savings changes account balances but not net worth | Needs its own entry type |
+| Money is stored in whole cents | Avoids rounding errors like 0.1 + 0.2 | Amounts are converted for display |
+| Delete comes with undo | Faster than an "are you sure?" box | Undo has to be noticed in time |
+
+### Background research
+
+- **Budgets can work.** [University of St Andrews research](https://news.st-andrews.ac.uk/?p=22327) using a UK budgeting app found that setting budgets reduced spending, and the effect was still there six months later.
+- **Tracking is a chore.** The [US Consumer Financial Protection Bureau](https://consumerfinance.gov/data-research/research-reports/consumer-insights-managing-spending) reported that people often find it overwhelming and rarely compare spending with their budget. This app shows limits and spending together on the Budget tab.
+
+I haven't tested whether this app changes anyone's spending.
+
+### What I'd measure
+
+- People still logging after four weeks
+- Time to add one entry
+- Months where spending stayed inside the budget
 
 ## How it's built
 
@@ -58,6 +82,6 @@ npm test    # needs Node 20 or newer, nothing to install
 
 Opening `index.html` directly won't work, because browsers block JavaScript modules in local files.
 
-## Credits
+## License
 
-The Inter font in `fonts/` is used under its own [license](fonts/LICENSE-Inter.txt).
+[MIT](LICENSE). You're welcome to use it, change it and share it. The Inter font in `fonts/` has its own [license](fonts/LICENSE-Inter.txt).
